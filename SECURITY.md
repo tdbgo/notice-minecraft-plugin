@@ -1,21 +1,19 @@
 # Security Policy
 
-## 지원 버전
+## Supported versions
 
-최신 3.x 릴리스에 보안 수정이 제공됩니다. 현재 지원 릴리스 계열은 3.3.x입니다.
+Security fixes are provided for the latest 3.x release. The current supported release line is 3.4.x.
 
-## 취약점 제보
+## Reporting a vulnerability
 
-비밀번호, 데이터베이스 접속 정보, 서버 주소 또는 재현 가능한 공격 세부 사항을 공개 이슈에 올리지 마세요. 저장소의 **Security** 탭에 `Report a vulnerability` 버튼이 보이면 해당 양식으로 관리자에게 비공개 제보하고 다음 내용을 포함해 주세요.
+Do not post credentials, database connection details, private server information, or reproducible exploit details in a public issue.
 
-- 영향을 받는 Notice, 서버 구현, Minecraft, Java 버전
-- 재현 조건과 예상 영향
-- 필요한 경우 비밀 값을 제거한 로그 또는 설정 일부
+Use **Report a vulnerability** in the repository's **Security** tab when available. Include:
 
-버튼이 보이지 않으면 취약점 세부 사항을 공개하지 말고, 공개 이슈에는 관리자에게 비공개 연락 방법을 요청하는 내용만 남겨 주세요.
+- Notice, server implementation, Minecraft, and Java versions
+- Reproduction conditions and expected impact
+- Redacted logs or configuration only when needed
 
-일반 버그와 기능 요청은 공개 이슈를 사용할 수 있습니다.
+If private vulnerability reporting is unavailable, open a public issue that asks for a private contact method without including vulnerability details.
 
-## 관리자 설정
-
-공개 저장소 관리자는 GitHub의 **Private vulnerability reporting** 기능을 활성화하고 보안 알림 수신 설정을 확인해야 합니다.
+Use public issues for ordinary bugs and feature requests.
