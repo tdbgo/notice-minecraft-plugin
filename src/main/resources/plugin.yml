@@ -1,0 +1,20 @@
+name: Notice
+version: ${version}
+main: com.playcity.notice.NoticePlugin
+description: Configurable periodic notices with YAML, MariaDB, and PostgreSQL storage.
+authors: [PLAYCITY BLOCK]
+website: https://wiki.playcity.kr
+api-version: '1.16'
+folia-supported: true
+
+commands:
+  notice:
+    description: Manage automatic server notices
+    usage: /notice help
+    permission: notice.admin
+    permission-message: 권한이 없습니다. / You do not have permission.
+
+permissions:
+  notice.admin:
+    description: Allows managing notices
+    default: op

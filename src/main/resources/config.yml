@@ -1,0 +1,53 @@
+enabled: true
+# 운영자 명령과 상태 메시지 언어입니다. ko, en, zh-cn, ja, fr 중 하나를 사용하세요.
+language: ko
+shuffle: false
+console: false
+prefix: '&6&l[공지]&r'
+# 자동 송출 주기입니다. 1~86,400초 범위로 설정하세요.
+interval: 30
+
+# 공지에는 Minecraft legacy/hex 색상 코드(&0~&f, &k~&r, &#RRGGBB)를 사용할 수 있습니다.
+# 공지는 최대 10,000개, 각 문구는 최대 4,096자까지 저장할 수 있습니다.
+messages:
+  - '&e예시:&f &a/notice add <문구>&f 명령으로 공지를 추가할 수 있습니다.'
+  - '&e예시:&f &a/notice list&f 명령으로 등록된 공지를 확인할 수 있습니다.'
+
+storage:
+  # yaml: config.yml의 messages를 사용합니다.
+  # mariadb: MariaDB/MySQL에서 공지와 공통 설정을 관리합니다.
+  # postgresql: PostgreSQL에서 공지와 공통 설정을 관리합니다.
+  method: yaml
+  mariadb:
+    host: localhost
+    port: 3306
+    database: notice
+    table: notice_messages
+    settings-table: notice_settings
+    username: notice
+    password: ""
+    # 운영 환경에서는 최소 권한 계정을 사용하고, 가능하면 false로 유지하세요.
+    create-database: false
+    # disable, trust, verify-ca, verify-full 중 하나입니다.
+    ssl-mode: disable
+    connect-timeout-ms: 5000
+    socket-timeout-ms: 10000
+    maximum-pool-size: 4
+    # DB를 주기적으로 다시 읽습니다. 0이면 비활성화되며, 최대 10,080분입니다.
+    sync-interval-minutes: 10
+  postgresql:
+    host: localhost
+    port: 5432
+    database: notice
+    schema: public
+    table: notice_messages
+    settings-table: notice_settings
+    username: notice
+    password: ""
+    # disable, allow, prefer, require, verify-ca, verify-full 중 하나입니다.
+    ssl-mode: prefer
+    connect-timeout-ms: 5000
+    socket-timeout-ms: 10000
+    maximum-pool-size: 4
+    # DB를 주기적으로 다시 읽습니다. 0이면 비활성화되며, 최대 10,080분입니다.
+    sync-interval-minutes: 10
