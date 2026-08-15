@@ -29,7 +29,7 @@ repositories {
 
 dependencies {
     compileOnly("org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT")
-    compileOnly("org.jetbrains:annotations:24.1.0")
+    compileOnly("org.jetbrains:annotations:26.1.0")
 
     implementation("com.zaxxer:HikariCP:7.1.0")
     implementation("org.mariadb.jdbc:mariadb-java-client:3.5.9")
@@ -38,7 +38,7 @@ dependencies {
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT")
-    testCompileOnly("org.jetbrains:annotations:24.1.0")
+    testCompileOnly("org.jetbrains:annotations:26.1.0")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testRuntimeOnly("org.slf4j:slf4j-simple:2.0.17")
 }
