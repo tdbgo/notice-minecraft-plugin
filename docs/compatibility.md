@@ -16,7 +16,7 @@ Folia did not publish a 1.16.5 line, so Folia support starts at 1.19.4. Its comp
 
 ## Tested runtimes
 
-The compatibility matrix was established through Notice 3.3.0. Notice 3.4.0 preserves the same API and Java boundaries and adds an asynchronous PostgreSQL backend. The 3.4.0 release gate repeated the Paper 26.2 smoke test. No production server, world, configuration, database, port, or process was used.
+The compatibility matrix was established through Notice 3.3.0. Notice 3.4.0 preserves the same API and Java boundaries and adds an asynchronous PostgreSQL backend. The 3.4.0 release gate repeated the Paper 26.2 smoke test.
 
 | Server | Minecraft/build | Java | Result |
 |---|---|---:|---|
