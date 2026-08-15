@@ -35,7 +35,7 @@ dependencies {
     implementation("org.mariadb.jdbc:mariadb-java-client:3.5.9")
     implementation("org.postgresql:postgresql:42.7.13")
 
-    testImplementation(platform("org.junit:junit-bom:5.11.4"))
+    testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("org.spigotmc:spigot-api:1.16.5-R0.1-SNAPSHOT")
     testCompileOnly("org.jetbrains:annotations:24.1.0")
