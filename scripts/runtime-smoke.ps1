@@ -84,6 +84,7 @@ if (-not $startupDetected) {
 
 $commands = @(
     "notice status",
+    "notice send &aSmoke test",
     "notice language zh-cn",
     "notice status",
     "notice language ja",
@@ -120,6 +121,7 @@ $decode = {
 }
 $required = @(
     "Notice v$ExpectedVersion",
+    (& $decode "6rO17KeA66W8IOymieyLnCDshqHstpztlojsirXri4jri6Qu"),
     (& $decode "6K+t6KiA5bey5pu05pS55Li6IHpoLWNu44CC"),
     (& $decode "6KiA6Kqe44KSIGphIOOBq+WkieabtOOBl+OBvuOBl+OBn+OAgg=="),
     (& $decode "TGFuZ3VlIGTDqWZpbmllIHN1ciBmci4="),
