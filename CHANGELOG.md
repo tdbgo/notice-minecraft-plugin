@@ -4,6 +4,12 @@ Notice follows [Semantic Versioning](https://semver.org/).
 
 Version 3.4.0 is the first public release. Version 3.3.0 is retained as the immediately preceding version, because it is the compatibility baseline 3.4.0 upgrades from.
 
+## [3.5.0] - 2026-12-02
+
+- Added the official bStats Bukkit 3.2.1 client for standard server, player and version charts. Reporting uses the registered [playcity-notice project](https://bstats.org/plugin/bukkit/playcity-notice/35852) (ID 35852) and respects the global bStats opt-out.
+- Updated the bundled PostgreSQL JDBC driver to 42.7.15 and MariaDB Connector/J to 3.5.11, retaining the Java 16 baseline.
+- Checked startup, console commands and shutdown on stable Paper 26.3 build 273.
+
 ## [3.4.0] - 2026-08-14
 
 First public release.

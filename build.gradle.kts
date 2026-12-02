@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.playcity"
-version = "3.4.0"
+version = "3.5.0"
 description = "Configurable periodic notices for Bukkit-compatible servers with YAML, MariaDB, and PostgreSQL storage."
 
 java {
@@ -32,8 +32,9 @@ dependencies {
     compileOnly("org.jetbrains:annotations:24.1.0")
 
     implementation("com.zaxxer:HikariCP:7.1.0")
-    implementation("org.mariadb.jdbc:mariadb-java-client:3.5.9")
-    implementation("org.postgresql:postgresql:42.7.13")
+    implementation("org.bstats:bstats-bukkit:3.2.1")
+    implementation("org.mariadb.jdbc:mariadb-java-client:3.5.11")
+    implementation("org.postgresql:postgresql:42.7.15")
 
     testImplementation(platform("org.junit:junit-bom:5.11.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
@@ -67,6 +68,7 @@ tasks.shadowJar {
     archiveClassifier.set("")
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
     mergeServiceFiles()
+    relocate("org.bstats", "com.playcity.notice.lib.bstats")
     exclude("META-INF/*.SF", "META-INF/*.DSA", "META-INF/*.RSA")
     exclude("META-INF/LICENSE", "META-INF/LICENSE.txt")
 
@@ -93,6 +95,8 @@ tasks.build {
 
 tasks.test {
     useJUnitPlatform()
+    // Unit tests load the original library before shadowJar relocates it.
+    systemProperty("bstats.relocatecheck", "false")
 }
 
 val verifyCompatibility = tasks.register("verifyCompatibility") {

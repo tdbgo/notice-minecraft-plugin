@@ -2,7 +2,7 @@
 
 **Notice by PLAYCITY BLOCK**
 
-[한국어 문서](README.ko.md)
+[한국어 문서](README.ko.md) · [Download Notice 3.5.0 on Modrinth](https://modrinth.com/plugin/block-notice/version/3.5.0)
 
 Notice broadcasts a rotating list of announcements on a Bukkit-compatible Minecraft server. It aims to be the plugin you set up once and stop thinking about: one JAR, one configuration file, one command tree.
 
@@ -10,7 +10,7 @@ What it does well is a small set of things. Notices rotate in order or at random
 
 Storage is where it grows. YAML is the default and needs no external service. If you would rather manage announcements from a browser, point Notice at MariaDB/MySQL or PostgreSQL and it will read from there instead — leaving your own authenticated backend free to write to the same tables. Notice itself contains no web dashboard; it supplies the server-side half of that workflow.
 
-Everything else is deliberately out of scope. There is no telemetry, no update checker, and no network activity beyond the database you configure.
+Notice reports standard aggregate usage statistics to bStats under project ID `35852` when server-wide reporting is enabled. [playcity-notice dashboard](https://bstats.org/plugin/bukkit/playcity-notice/35852)
 
 ---
 
@@ -18,8 +18,9 @@ Everything else is deliberately out of scope. There is no telemetry, no update c
 
 | | |
 |---|---|
-| Server software | Paper, Spigot, or Purpur `1.16.5` – `26.2` |
-| Folia | `1.19.4` – `26.2` |
+| Paper, Purpur | `1.16.5` – `26.3` |
+| Spigot | `1.16.5` – `26.2` |
+| Folia | `1.19.4` – `26.3` |
 | Java | Whatever your server release requires (the plugin's own bytecode targets Java 16) |
 | Client | None. No client-side mod or resource pack |
 | Database | Only if you enable database storage: MariaDB/MySQL or PostgreSQL |
@@ -197,7 +198,7 @@ Keep credentials on the server or backend, use a least-privilege database accoun
 
 ### Optional Bridge integration
 
-Notice does not depend on or bundle Bridge. Notice 3.4.0 exposes `syncMessagesFromDatabaseAsync(Runnable, Consumer<Throwable>)` and `broadcastNoticeMessage(String)` on its plugin instance, which a compatible Bridge notice adapter can discover through Bukkit's plugin manager and use for typed sync and send actions.
+Notice does not depend on or bundle Bridge. Notice exposes `syncMessagesFromDatabaseAsync(Runnable, Consumer<Throwable>)` and `broadcastNoticeMessage(String)` on its plugin instance, which a compatible Bridge notice adapter can discover through Bukkit's plugin manager and use for typed sync and send actions.
 
 Notice does not register a Bukkit service or open a network endpoint for this integration. Normal rotation and scheduled database synchronization run directly inside Notice without Bridge. Authentication, action enablement, and transport remain Bridge configuration concerns.
 
@@ -250,15 +251,24 @@ Identifier length is capped at 63 characters, and there is no `create-database` 
 
 Invalid values are rejected when the file is read. `/notice reload` fails with the offending key and its valid range, and the previously loaded state stays active.
 
+### Usage statistics
+
+Notice reports participating server count, concurrent players, and plugin and server version distributions on the Notice bStats dashboard. These are aggregate charts across reporting servers. Notice adds no custom charts and sends no announcement text or player identifiers.
+
+Server owners can set `enabled: false` in `plugins/bStats/config.yml` and restart to disable reporting across plugins. Notice uses this shared setting on startup.
+
+The Bukkit project is registered to `tdb`. [Official dashboard](https://bstats.org/plugin/bukkit/playcity-notice/35852) · [Server owner guide](https://bstats.org/docs/server-owners)
+
 ### Network behaviour
 
-- **YAML mode makes no network connection of any kind.** No socket is opened.
-- **Database mode connects only to the host and port you configure.** Nothing else.
-- No telemetry, no analytics, no update checker, no phone-home, no crash reporting.
+- YAML storage runs locally. Database storage connects to the configured host and port.
+- Notice can also send standard metrics to bStats over HTTPS, subject to the server-wide setting.
 - No dependency is downloaded at runtime. The JDBC drivers and the connection pool are bundled inside the JAR.
 - Connection strings apply your configured connect and socket timeouts and SSL mode. MariaDB URLs set `allowLocalInfile=false`; PostgreSQL URLs set `tcpKeepAlive=true` and `ApplicationName=Notice`. Every statement carries a 10-second query timeout.
 
 ## 8. Upgrading
+
+**From 3.4.0 to 3.5.0.** Replace the JAR while the server is stopped. Existing configuration and database schemas remain compatible.
 
 **From 3.3.0 to 3.4.0.** Stop the server, replace the JAR, start it again. Nothing was renamed: the plugin name, JAR base name, Java package, `/notice`, `notice.admin`, `plugins/Notice`, every configuration key, and the MariaDB/MySQL table and column names are unchanged, and existing YAML and MariaDB/MySQL data is read as-is. PostgreSQL is entirely opt-in — configure `storage.postgresql.*` only if you choose it.
 

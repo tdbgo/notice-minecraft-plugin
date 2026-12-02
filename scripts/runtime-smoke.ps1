@@ -12,7 +12,7 @@ param(
     [string]$JavaExecutable,
 
     [string]$ExpectedServerPattern = "",
-    [string]$ExpectedVersion = "3.4.0",
+    [string]$ExpectedVersion = "3.5.0",
     [int]$StartupTimeoutSeconds = 240
 )
 
@@ -29,7 +29,7 @@ $pluginsPath = Join-Path $workPath "plugins"
 [System.IO.File]::WriteAllText((Join-Path $workPath "eula.txt"), "eula=true`n")
 [System.IO.File]::WriteAllText(
     (Join-Path $workPath "server.properties"),
-    "online-mode=false`nserver-port=0`nview-distance=2`nsimulation-distance=2`nspawn-protection=0`n"
+    "online-mode=false`nserver-ip=127.0.0.1`nserver-port=0`nview-distance=2`nsimulation-distance=2`nspawn-protection=0`n"
 )
 [System.IO.File]::Copy($pluginPath, (Join-Path $pluginsPath ([System.IO.Path]::GetFileName($pluginPath))), $true)
 $latestLogPath = Join-Path $workPath "logs\latest.log"
@@ -43,6 +43,7 @@ $process.StartInfo.FileName = $javaPath
 $process.StartInfo.Arguments = "-Dfile.encoding=UTF-8 -Xms384M -Xmx1024M -jar `"$serverPath`" nogui"
 $process.StartInfo.WorkingDirectory = $workPath
 $process.StartInfo.UseShellExecute = $false
+$process.StartInfo.CreateNoWindow = $true
 $process.StartInfo.RedirectStandardInput = $true
 $process.StartInfo.RedirectStandardOutput = $true
 $process.StartInfo.RedirectStandardError = $true
@@ -109,6 +110,10 @@ if (-not $process.WaitForExit($StartupTimeoutSeconds * 1000)) {
 $process.WaitForExit()
 
 $logText = $startupOutput.ToString() + $standardOutput.Result + "`n" + $standardError.Result
+# Windows terminal encoding can lose localized messages. The server file is UTF-8.
+if ([System.IO.File]::Exists($latestLogPath)) {
+    $logText += "`n" + [System.IO.File]::ReadAllText($latestLogPath, [System.Text.Encoding]::UTF8)
+}
 $logPath = Join-Path $workPath "smoke.log"
 [System.IO.File]::WriteAllText($logPath, $logText, [System.Text.Encoding]::UTF8)
 $started = $startupDetected -and (

@@ -17,13 +17,13 @@ Everything below is submission-ready copy for the Modrinth project form. Paste t
 | Server side | Required |
 | Categories | Management, Utility |
 | License | MIT |
-| Version number | `3.4.0` |
+| Version number | `3.5.0` |
 | Version type | Release |
-| Primary file | `Notice-3.4.0.jar` |
+| Primary file | `Notice-3.5.0.jar` |
 
 **Loaders:** Bukkit, Spigot, Paper, Purpur, Folia
 
-**Game versions:** `1.16.5` through `26.2`. Folia builds are supported from `1.19.4` upward, because Folia has no 1.16.5 line.
+**Game versions:** Paper and Purpur `1.16.5` through `26.3`, Folia `1.19.4` through `26.3`, and Spigot `1.16.5` through `26.2`.
 
 **Summary:**
 
@@ -89,15 +89,15 @@ Bridge integration is optional and not bundled. Notice exposes asynchronous sync
 
 ### Compatibility
 
-One JAR covers Paper, Spigot, and Purpur `1.16.5` through `26.2`, plus Folia `1.19.4` through `26.2`. Representative Pufferfish and Leaf builds are tested. Use the Java version your server release requires; no client-side mod is needed.
+One JAR covers Paper and Purpur through `26.3`, Spigot through `26.2`, and Folia through `26.3`. Representative Pufferfish and Leaf builds are tested. Use the Java version your server release requires; no client-side mod is needed.
 
 Hot reload through `/reload` or a plugin manager is not supported — replace the JAR with the server stopped.
 
 ### Privacy and network behaviour
 
-- No telemetry, analytics, update checker, or crash reporting.
-- YAML mode opens no network connection at all.
-- Database mode connects only to the host and port you configure.
+- Notice reports standard aggregate usage statistics to bStats under project ID `35852` when server-wide reporting is enabled. [playcity-notice dashboard](https://bstats.org/plugin/bukkit/playcity-notice/35852)
+- Notice uses standard aggregate charts and honors the server-wide bStats opt-out.
+- Database storage connects to the configured database host and port.
 - No player names, UUIDs, IP addresses, chat, or statistics are stored.
 - Nothing is downloaded at runtime.
 
@@ -107,29 +107,11 @@ Hot reload through `/reload` or a plugin manager is not supported — replace th
 
 Full documentation, configuration reference, limitations, and troubleshooting are in the project's README.
 
-## Version 3.4.0 — release notes
+## Version 3.5.0 — release notes
 
-First public release.
-
-**Added**
-
-- PostgreSQL storage via `storage.method: postgresql`, with `postgres`, `pgsql`, `pg`, and `pgdb` accepted as aliases.
-- PostgreSQL schema preparation, transactional writes, and manual or scheduled synchronization.
-- PostgreSQL validation coverage, failure-path tests, and disposable-database integration tests.
-
-**Changed**
-
-- Separated the database runtime from the MariaDB-specific implementation.
-- Generalized database status and operator messages across MariaDB/MySQL and PostgreSQL.
-- Bundled the PostgreSQL JDBC driver 42.7.13.
-
-**Compatibility**
-
-- Existing YAML and MariaDB/MySQL settings, tables, and data are unchanged.
-- `Notice`, `/notice`, `notice.admin`, `plugins/Notice`, and the Java package are unchanged.
-- PostgreSQL is opt-in through the separate `storage.postgresql.*` block.
-
-Upgrading from 3.3.0: stop the server, replace the JAR, start it again.
+- Integrated standard charts for the official playcity-notice bStats project (ID 35852).
+- Updated MariaDB Connector/J to 3.5.11 and PostgreSQL JDBC to 42.7.15.
+- Checked stable Paper 26.3 build 273.
 
 ## Submission checklist
 
@@ -140,11 +122,11 @@ Upgrading from 3.3.0: stop the server, replace the JAR, start it again.
 | Required dependencies | None |
 | Optional dependencies | None. A database is operator-provided infrastructure, not a project dependency |
 | License | MIT. `LICENSE` is included in the JAR as `META-INF/LICENSE-Notice.txt` |
-| Third-party licenses | HikariCP (Apache-2.0), MariaDB Connector/J (LGPL-2.1-or-later), PostgreSQL JDBC (BSD-2-Clause), Checker Qualifiers (MIT), SLF4J API (MIT). Texts ship under `META-INF/licenses/` and are listed in `THIRD_PARTY_NOTICES.md` |
-| Network activity | None in YAML mode. In database mode, outbound connections to the operator-configured database host and port only |
-| Telemetry / analytics | None |
+| Third-party licenses | bStats (MIT), HikariCP (Apache-2.0), MariaDB Connector/J (LGPL-2.1-or-later), PostgreSQL JDBC (BSD-2-Clause), Checker Qualifiers (MIT), SLF4J API (MIT). Texts ship under `META-INF/licenses/` and are listed in `THIRD_PARTY_NOTICES.md` |
+| Network activity | Configured database host and bStats HTTPS when enabled |
+| Telemetry / analytics | Standard bStats charts when enabled |
 | Update checker | None |
-| Data collection | None. No player data of any kind is stored |
+| Data collection | Aggregate usage. No individual player records |
 | Runtime downloads | None. JDBC drivers and the connection pool are bundled |
 | External services | Optional operator-provided MariaDB/MySQL or PostgreSQL; none in YAML mode |
 | Source availability | [GitHub repository](https://github.com/tdbgo/notice-minecraft-plugin) |

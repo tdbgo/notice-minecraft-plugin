@@ -4,12 +4,14 @@ import com.playcity.notice.storage.DatabaseSettings;
 import com.playcity.notice.storage.DatabaseStorageController;
 import com.playcity.notice.storage.DatabaseStore;
 import com.playcity.notice.storage.StorageMethod;
+import org.bstats.bukkit.Metrics;
 import org.bukkit.Bukkit;
 import org.bukkit.command.PluginCommand;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.ConsoleCommandSender;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.File;
@@ -24,6 +26,9 @@ import java.util.logging.Level;
 
 public final class NoticePlugin extends JavaPlugin {
     private static final String PERMISSION_ADMIN = "notice.admin";
+    // Official Bukkit project: https://bstats.org/plugin/bukkit/playcity-notice/35852
+    private static final int BSTATS_PLUGIN_ID = 35852;
+    private Metrics metrics;
 
     private volatile DatabaseStorageController storageController;
     private volatile NoticeScheduler scheduler;
@@ -78,6 +83,12 @@ public final class NoticePlugin extends JavaPlugin {
         command.setTabCompleter(commandHandler);
         Bukkit.getPluginManager().registerEvents(new NoticePlayerListener(this), this);
 
+        try {
+            metrics = startMetrics(this, BSTATS_PLUGIN_ID);
+        } catch (RuntimeException exception) {
+            getLogger().log(Level.WARNING, "Could not initialize bStats for Notice.", exception);
+        }
+
         reloadNoticeConfig(
                 () -> getLogger().info(localize("공지 설정을 불러왔습니다. storage=" + storageMethod.id())),
                 exception -> getLogger().log(Level.SEVERE, localize("공지 설정을 불러오지 못했습니다."), exception)
@@ -86,6 +97,10 @@ public final class NoticePlugin extends JavaPlugin {
 
     @Override
     public void onDisable() {
+        if (metrics != null) {
+            metrics.shutdown();
+            metrics = null;
+        }
         storageState = StorageState.CLOSED;
         configurationGeneration++;
         invalidateDatabaseSync();
@@ -100,6 +115,10 @@ public final class NoticePlugin extends JavaPlugin {
 
     public String adminPermission() {
         return PERMISSION_ADMIN;
+    }
+
+    static Metrics startMetrics(Plugin plugin, int pluginId) {
+        return pluginId > 0 ? new Metrics(plugin, pluginId) : null;
     }
 
     public String pluginVersion() {

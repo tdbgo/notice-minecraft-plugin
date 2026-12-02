@@ -1,8 +1,9 @@
 Notice plugin bundles third-party components. Their license texts are provided under META-INF/licenses/.
 
 Bundled runtime components:
+- bStats Bukkit and base (org.bstats:3.2.1) - MIT License
 - HikariCP (com.zaxxer:HikariCP:7.1.0) - Apache License 2.0
-- MariaDB Connector/J (org.mariadb.jdbc:mariadb-java-client:3.5.9) - LGPL-2.1-or-later
-- PostgreSQL JDBC Driver (org.postgresql:postgresql:42.7.13) - BSD-2-Clause
+- MariaDB Connector/J (org.mariadb.jdbc:mariadb-java-client:3.5.11) - LGPL-2.1-or-later
+- PostgreSQL JDBC Driver (org.postgresql:postgresql:42.7.15) - BSD-2-Clause
 - Checker Framework Qualifiers (org.checkerframework:checker-qual:3.55.1) - MIT License
 - SLF4J API (org.slf4j:slf4j-api:2.0.17) - MIT License

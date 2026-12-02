@@ -2,7 +2,7 @@
 
 **Notice by PLAYCITY BLOCK**
 
-[English documentation](README.md)
+[English documentation](README.md) · [Modrinth에서 Notice 3.5.0 다운로드](https://modrinth.com/plugin/block-notice/version/3.5.0)
 
 Notice는 Bukkit 계열 Minecraft 서버에서 공지 목록을 주기적으로 송출하는 플러그인입니다. 한 번 설정한 뒤에는 신경 쓸 일이 없도록, JAR 하나·설정 파일 하나·명령 하나로 구성했습니다.
 
@@ -10,7 +10,7 @@ Notice는 Bukkit 계열 Minecraft 서버에서 공지 목록을 주기적으로 
 
 확장은 저장 방식에서 이루어집니다. 기본값인 YAML은 외부 서비스가 필요 없습니다. 브라우저에서 공지를 관리하고 싶다면 MariaDB/MySQL 또는 PostgreSQL을 지정하면 되고, Notice는 그 DB에서 공지를 읽습니다. 같은 테이블에 쓰는 인증된 백엔드는 직접 만들면 됩니다. Notice 자체에는 웹 대시보드가 없으며, 이 방식의 서버 측 절반만 담당합니다.
 
-그 밖의 것은 의도적으로 범위 밖입니다. 텔레메트리, 업데이트 확인이 없고, 운영자가 설정한 DB 외의 네트워크 동작도 없습니다.
+Notice는 서버 전체에서 bStats가 활성화된 경우 `playcity-notice`(ID `35852`)로 표준 사용 통계를 보고합니다. [공식 대시보드](https://bstats.org/plugin/bukkit/playcity-notice/35852)
 
 ---
 
@@ -18,8 +18,9 @@ Notice는 Bukkit 계열 Minecraft 서버에서 공지 목록을 주기적으로 
 
 | | |
 |---|---|
-| 서버 구현 | Paper·Spigot·Purpur `1.16.5`~`26.2` |
-| Folia | `1.19.4`~`26.2` |
+| Paper·Purpur | `1.16.5`~`26.3` |
+| Spigot | `1.16.5`~`26.2` |
+| Folia | `1.19.4`~`26.3` |
 | Java | 사용하는 서버 릴리스가 요구하는 버전 (플러그인 바이트코드는 Java 16 기준) |
 | 클라이언트 | 불필요. 클라이언트 모드나 리소스팩이 필요 없습니다 |
 | DB | DB 저장 방식을 사용할 때만 MariaDB/MySQL 또는 PostgreSQL |
@@ -195,7 +196,7 @@ Notice에는 웹 대시보드, HTTP 서버, API 엔드포인트가 없으며, �
 
 ### 선택적 Bridge 연동
 
-Notice는 Bridge에 의존하지 않으며 Bridge를 함께 배포하지도 않습니다. Notice 3.4.0은 플러그인 인스턴스에 `syncMessagesFromDatabaseAsync(Runnable, Consumer<Throwable>)`와 `broadcastNoticeMessage(String)`을 공개합니다. 호환되는 Bridge 공지 어댑터는 Bukkit 플러그인 매니저에서 Notice 인스턴스를 찾아 이 메서드로 typed sync/send 작업을 실행할 수 있습니다.
+Notice는 Bridge에 의존하지 않으며 Bridge를 함께 배포하지도 않습니다. Notice는 플러그인 인스턴스에 `syncMessagesFromDatabaseAsync(Runnable, Consumer<Throwable>)`와 `broadcastNoticeMessage(String)`을 공개합니다. 호환되는 Bridge 공지 어댑터는 Bukkit 플러그인 매니저에서 Notice 인스턴스를 찾아 이 메서드로 typed sync/send 작업을 실행할 수 있습니다.
 
 Notice는 이 연동을 위해 Bukkit 서비스를 등록하거나 네트워크 엔드포인트를 열지 않습니다. 일반 공지 순환과 주기 DB 동기화는 Bridge 없이 Notice 내부에서 직접 실행됩니다. 인증, 작업 활성화, 전송 방식은 Bridge에서 설정합니다.
 
@@ -248,15 +249,24 @@ MariaDB 블록과 같은 키를 사용하며 다음만 다릅니다.
 
 잘못된 값은 파일을 읽는 시점에 거부됩니다. `/notice reload`가 문제가 된 키와 허용 범위를 알려 주며 실패하고, 이전에 불러온 상태가 그대로 유지됩니다.
 
+### 사용 통계
+
+Notice 대시보드에서 보고에 참여한 서버 수, 동시 접속자 수, 플러그인 및 서버 버전 분포를 볼 수 있습니다. 여러 서버를 합산한 공개 통계이며, 서버 이름이나 주소 목록은 제공하지 않습니다. Notice는 커스텀 차트를 추가하지 않으며 공지 본문과 플레이어 식별자를 보내지 않습니다.
+
+서버 운영자는 `plugins/bStats/config.yml`에 `enabled: false`를 설정하고 서버를 재시작하면 전체 플러그인의 bStats 전송을 끌 수 있습니다.
+
+Bukkit 프로젝트 소유자는 `tdb`입니다. [공식 대시보드](https://bstats.org/plugin/bukkit/playcity-notice/35852) · [서버 운영자 안내](https://bstats.org/docs/server-owners)
+
 ### 네트워크 동작
 
-- **YAML 모드는 어떤 네트워크 연결도 하지 않습니다.** 소켓을 열지 않습니다.
-- **DB 모드는 설정한 호스트와 포트에만 연결합니다.** 그 외에는 연결하지 않습니다.
-- 텔레메트리, 분석, 업데이트 확인, 외부 전송, 크래시 리포트가 없습니다.
+- YAML 저장은 로컬에서 처리하고 DB 저장은 설정한 호스트와 포트에 연결합니다.
+- Notice는 서버 전체 설정에 따라 bStats에 표준 지표를 HTTPS로 전송합니다.
 - 실행 중에 의존성을 내려받지 않습니다. JDBC 드라이버와 커넥션 풀은 JAR 안에 포함되어 있습니다.
 - 연결 문자열에는 설정한 연결·소켓 타임아웃과 SSL 모드가 반영됩니다. MariaDB URL에는 `allowLocalInfile=false`, PostgreSQL URL에는 `tcpKeepAlive=true`와 `ApplicationName=Notice`가 적용되며, 모든 구문에 10초 쿼리 타임아웃이 걸립니다.
 
 ## 8. 업그레이드
+
+**3.4.0 → 3.5.0.** 서버를 종료한 상태에서 JAR을 교체하세요. 기존 설정과 DB 스키마를 그대로 사용할 수 있습니다.
 
 **3.3.0 → 3.4.0.** 서버를 멈추고 JAR을 교체한 뒤 다시 시작하면 됩니다. 이름이 바뀐 항목은 없습니다. 플러그인 이름, JAR 기본 이름, Java 패키지, `/notice`, `notice.admin`, `plugins/Notice`, 모든 설정 키, MariaDB/MySQL 테이블·컬럼 이름이 그대로이며 기존 YAML과 MariaDB/MySQL 데이터를 그대로 읽습니다. PostgreSQL은 완전한 선택 사항이므로, 사용할 때만 `storage.postgresql.*`을 설정하면 됩니다.
 

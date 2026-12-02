@@ -4,14 +4,17 @@ This project depends on third-party libraries. Some of them are bundled into the
 
 ## Runtime dependencies (bundled in the plugin JAR)
 
+- **bStats Bukkit and base** (`org.bstats:bstats-bukkit:3.2.1`, `org.bstats:bstats-base:3.2.1`) — MIT License
+  Project: https://github.com/Bastian/bstats-metrics
+
 - **HikariCP** (`com.zaxxer:HikariCP:7.1.0`) — Apache License 2.0
   Project: https://github.com/brettwooldridge/HikariCP
 
-- **MariaDB Connector/J** (`org.mariadb.jdbc:mariadb-java-client:3.5.9`) — LGPL-2.1-or-later
+- **MariaDB Connector/J** (`org.mariadb.jdbc:mariadb-java-client:3.5.11`) — LGPL-2.1-or-later
   Project: https://github.com/mariadb-corporation/mariadb-connector-j
   Source code is available from the project repository above and from Maven Central (same coordinates).
 
-- **PostgreSQL JDBC Driver** (`org.postgresql:postgresql:42.7.13`) — BSD-2-Clause
+- **PostgreSQL JDBC Driver** (`org.postgresql:postgresql:42.7.15`) — BSD-2-Clause
   Project: https://github.com/pgjdbc/pgjdbc
   The driver JAR also carries the license notices for its bundled SCRAM and stringprep components.
 
@@ -24,6 +27,7 @@ This project depends on third-party libraries. Some of them are bundled into the
 License texts for the bundled runtime dependencies are included inside the plugin JAR under:
 
 - `META-INF/licenses/Apache-2.0.txt`
+- `META-INF/licenses/MIT-bStats.txt`
 - `META-INF/licenses/LGPL-2.1.txt`
 - `META-INF/licenses/BSD-2-Clause-PostgreSQL.txt`
 - `META-INF/licenses/MIT-Checker-Qual.txt`
