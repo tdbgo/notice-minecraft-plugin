@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "com.playcity"
-version = "3.5.0"
+version = "3.5.1"
 description = "Configurable periodic notices for Bukkit-compatible servers with YAML, MariaDB, and PostgreSQL storage."
 
 java {

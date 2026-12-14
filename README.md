@@ -2,7 +2,7 @@
 
 **Notice by PLAYCITY BLOCK**
 
-[한국어 문서](README.ko.md) · [Download Notice 3.5.0 on Modrinth](https://modrinth.com/plugin/block-notice/version/3.5.0)
+[한국어 문서](README.ko.md) · [Notice releases on Modrinth](https://modrinth.com/plugin/block-notice/versions)
 
 Notice broadcasts a rotating list of announcements on a Bukkit-compatible Minecraft server. It aims to be the plugin you set up once and stop thinking about: one JAR, one configuration file, one command tree.
 
@@ -18,8 +18,8 @@ Notice reports standard aggregate usage statistics to bStats under project ID `3
 
 | | |
 |---|---|
-| Paper, Purpur | `1.16.5` – `26.3` |
-| Spigot | `1.16.5` – `26.2` |
+| Paper, Purpur | `1.16.5` – `26.3`, plus the tested `26.4` previews below |
+| Spigot | `1.16.5` – `26.4` |
 | Folia | `1.19.4` – `26.3` |
 | Java | Whatever your server release requires (the plugin's own bytecode targets Java 16) |
 | Client | None. No client-side mod or resource pack |
@@ -27,7 +27,7 @@ Notice reports standard aggregate usage statistics to bStats under project ID `3
 
 The plugin declares `api-version: '1.16'` and `folia-supported: true`, compiles against the Spigot 1.16.5 API, and ships as Java 16 bytecode, which is verified during the build. Folia never published a 1.16.5 line, which is why Folia support starts at 1.19.4.
 
-Representative Pufferfish and Leaf builds are tested, but only the specific builds listed in [Compatibility](docs/compatibility.md) — treat other builds of those forks as untested rather than supported. Pre-release server builds are not supported.
+Notice 3.5.1 was tested on Paper 26.4 build 67 (alpha) and Purpur 26.4 build 2665 (experimental) with Java 25. Preview coverage applies only to those builds. See [Compatibility](docs/compatibility.md) for the tested Pufferfish and Leaf builds and the full results.
 
 ## 2. Installation
 
@@ -268,7 +268,7 @@ The Bukkit project is registered to `tdb`. [Official dashboard](https://bstats.o
 
 ## 8. Upgrading
 
-**From 3.4.0 to 3.5.0.** Replace the JAR while the server is stopped. Existing configuration and database schemas remain compatible.
+**From 3.4.0 or 3.5.0 to 3.5.1.** Replace the JAR while the server is stopped. Existing configuration and database schemas remain compatible.
 
 **From 3.3.0 to 3.4.0.** Stop the server, replace the JAR, start it again. Nothing was renamed: the plugin name, JAR base name, Java package, `/notice`, `notice.admin`, `plugins/Notice`, every configuration key, and the MariaDB/MySQL table and column names are unchanged, and existing YAML and MariaDB/MySQL data is read as-is. PostgreSQL is entirely opt-in — configure `storage.postgresql.*` only if you choose it.
 

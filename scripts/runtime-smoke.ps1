@@ -12,7 +12,7 @@ param(
     [string]$JavaExecutable,
 
     [string]$ExpectedServerPattern = "",
-    [string]$ExpectedVersion = "3.5.0",
+    [string]$ExpectedVersion = "3.5.1",
     [int]$StartupTimeoutSeconds = 240
 )
 
@@ -26,6 +26,9 @@ $pluginsPath = Join-Path $workPath "plugins"
 
 [System.IO.Directory]::CreateDirectory($workPath) | Out-Null
 [System.IO.Directory]::CreateDirectory($pluginsPath) | Out-Null
+$metricsPath = Join-Path $pluginsPath "bStats"
+[System.IO.Directory]::CreateDirectory($metricsPath) | Out-Null
+[System.IO.File]::WriteAllText((Join-Path $metricsPath "config.yml"), "enabled: false`n")
 [System.IO.File]::WriteAllText((Join-Path $workPath "eula.txt"), "eula=true`n")
 [System.IO.File]::WriteAllText(
     (Join-Path $workPath "server.properties"),
@@ -58,7 +61,12 @@ $startupDeadline = [DateTime]::UtcNow.AddSeconds($StartupTimeoutSeconds)
 $startupDetected = $false
 $startupOutput = [System.Text.StringBuilder]::new()
 while (-not $process.HasExited -and [DateTime]::UtcNow -lt $startupDeadline) {
-    $line = $process.StandardOutput.ReadLine()
+    $read = $process.StandardOutput.ReadLineAsync()
+    $remaining = [Math]::Max(1, [int]($startupDeadline - [DateTime]::UtcNow).TotalMilliseconds)
+    if (-not $read.Wait($remaining)) {
+        break
+    }
+    $line = $read.Result
     if ($null -eq $line) {
         break
     }
@@ -86,6 +94,9 @@ if (-not $startupDetected) {
 $commands = @(
     "notice status",
     "notice send &aSmoke test",
+    "notice language en",
+    "notice reload",
+    "notice status",
     "notice language zh-cn",
     "notice status",
     "notice language ja",
@@ -125,7 +136,11 @@ $decode = {
     [System.Text.Encoding]::UTF8.GetString([System.Convert]::FromBase64String($value))
 }
 $required = @(
-    "Notice v$ExpectedVersion",
+    "Enabling Notice v$ExpectedVersion",
+    "storage=yaml",
+    "Configuration reloaded.",
+    "Notice $ExpectedVersion status",
+    "Disabling Notice v$ExpectedVersion",
     (& $decode "6rO17KeA66W8IOymieyLnCDshqHstpztlojsirXri4jri6Qu"),
     (& $decode "6K+t6KiA5bey5pu05pS55Li6IHpoLWNu44CC"),
     (& $decode "6KiA6Kqe44KSIGphIOOBq+WkieabtOOBl+OBvuOBl+OBn+OAgg=="),
@@ -137,6 +152,9 @@ $serverIdentityFound = $ExpectedServerPattern.Length -eq 0 -or $logText -match $
 $pluginFailures = @(
     "Could not load 'plugins\Notice-$ExpectedVersion.jar'",
     "Error occurred while enabling Notice",
+    "Error occurred while disabling Notice",
+    "Could not initialize bStats for Notice",
+    "Error occurred while executing command 'notice'",
     "Folia scheduler API was detected but could not be initialized",
     "Could not access the server scheduler API",
     "The server scheduler rejected a task",

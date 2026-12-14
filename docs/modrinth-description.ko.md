@@ -16,10 +16,10 @@ Modrinth 등록 양식에 제출하는 정식 문구는 [영문 문서](modrinth
 | 클라이언트 | 미지원 |
 | 서버 | 필수 |
 | 로더 | Bukkit, Spigot, Paper, Purpur, Folia |
-| 게임 버전 | Paper·Purpur `1.16.5`~`26.3`, Folia `1.19.4`~`26.3`, Spigot `1.16.5`~`26.2` |
+| 게임 버전 | Spigot `1.16.5`~`26.4`, Paper·Purpur `1.16.5`~`26.3` 및 검증한 `26.4` 사전 빌드, Folia `1.19.4`~`26.3` |
 | 라이선스 | MIT |
-| 버전 | `3.5.0` (Release) |
-| 배포 파일 | `Notice-3.5.0.jar` |
+| 버전 | `3.5.1` (Release) |
+| 배포 파일 | `Notice-3.5.1.jar` |
 | 필수·선택 의존성 | 없음 |
 
 DB는 운영자가 준비하는 외부 인프라이므로 Modrinth 의존성으로 등록하지 않습니다. JDBC 드라이버와 커넥션 풀은 JAR에 포함되어 있어 설치나 실행 중에 내려받는 것이 없습니다.
@@ -62,7 +62,7 @@ Bridge 연동은 선택 사항이며 함께 배포되지 않습니다. Notice는
 
 **호환성**
 
-하나의 JAR로 Paper·Purpur `1.16.5`~`26.3`, Spigot `1.16.5`~`26.2`, Folia `1.19.4`~`26.3`를 지원합니다. Pufferfish와 Leaf는 대표 빌드를 검증했습니다. 사용하는 서버 릴리스가 요구하는 Java를 사용하면 되고 클라이언트 모드는 필요하지 않습니다. 핫 리로드는 지원하지 않으므로 JAR 교체 시 서버를 멈추고 진행하세요.
+하나의 JAR로 Spigot은 `26.4`까지, Paper·Purpur·Folia는 `26.3`까지 지원합니다. Paper·Purpur의 `26.4` 사전 빌드는 각각 빌드 67(알파)과 2665(실험판)에서 검증했습니다. Pufferfish와 Leaf는 대표 빌드를 검증했습니다. 사용하는 서버 릴리스가 요구하는 Java를 사용하면 되고 클라이언트 모드는 필요하지 않습니다. 핫 리로드는 지원하지 않으므로 JAR 교체 시 서버를 멈추고 진행하세요.
 
 **개인정보와 네트워크**
 
@@ -72,8 +72,8 @@ Notice는 서버 전체에서 bStats가 활성화된 경우 `playcity-notice`(ID
 
 `/notice`의 `help`, `status`, `reload`, `start`, `stop`, `list`, `add`, `set`, `remove`, `clear`, `send`, `prefix`, `interval`, `shuffle`, `console`, `language`와 DB 전용인 `sync`, `syncinterval`, `msgprefix`, `migrate`를 제공합니다. 권한은 운영자 기본값인 `notice.admin` 하나입니다.
 
-## 3.5.0 릴리스 문구
+## 3.5.1 릴리스 문구
 
-- 공식 bStats 표준 통계 연동을 추가했습니다. 서버 전체의 bStats 비활성화 설정을 따릅니다.
-- MariaDB Connector/J를 3.5.11로, PostgreSQL JDBC를 42.7.15로 업데이트했습니다.
-- Paper 26.3 정식 빌드 273에서 검증했습니다.
+- Minecraft 26.4에서 Spigot 빌드 4677을 지원하며 Paper 빌드 67(알파)과 Purpur 빌드 2665(실험판)를 검증했습니다.
+- Folia 26.3 빌드 30을 다시 검증했습니다. Folia 26.4는 아직 검증하지 않았습니다.
+- 기존 설정과 DB 스키마를 그대로 사용할 수 있습니다.

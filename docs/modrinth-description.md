@@ -17,13 +17,13 @@ Everything below is submission-ready copy for the Modrinth project form. Paste t
 | Server side | Required |
 | Categories | Management, Utility |
 | License | MIT |
-| Version number | `3.5.0` |
+| Version number | `3.5.1` |
 | Version type | Release |
-| Primary file | `Notice-3.5.0.jar` |
+| Primary file | `Notice-3.5.1.jar` |
 
 **Loaders:** Bukkit, Spigot, Paper, Purpur, Folia
 
-**Game versions:** Paper and Purpur `1.16.5` through `26.3`, Folia `1.19.4` through `26.3`, and Spigot `1.16.5` through `26.2`.
+**Game versions:** Spigot `1.16.5` through `26.4`, Paper and Purpur `1.16.5` through `26.3` plus the tested `26.4` previews, and Folia `1.19.4` through `26.3`.
 
 **Summary:**
 
@@ -89,7 +89,7 @@ Bridge integration is optional and not bundled. Notice exposes asynchronous sync
 
 ### Compatibility
 
-One JAR covers Paper and Purpur through `26.3`, Spigot through `26.2`, and Folia through `26.3`. Representative Pufferfish and Leaf builds are tested. Use the Java version your server release requires; no client-side mod is needed.
+One JAR covers Spigot through `26.4`, Paper, Purpur and Folia through `26.3`, and two `26.4` previews (Paper 67 alpha and Purpur 2665 experimental). Representative Pufferfish and Leaf builds are tested. Use the Java version your server release requires. No client-side mod is needed.
 
 Hot reload through `/reload` or a plugin manager is not supported — replace the JAR with the server stopped.
 
@@ -107,11 +107,11 @@ Hot reload through `/reload` or a plugin manager is not supported — replace th
 
 Full documentation, configuration reference, limitations, and troubleshooting are in the project's README.
 
-## Version 3.5.0 — release notes
+## Version 3.5.1 — release notes
 
-- Integrated standard charts for the official playcity-notice bStats project (ID 35852).
-- Updated MariaDB Connector/J to 3.5.11 and PostgreSQL JDBC to 42.7.15.
-- Checked stable Paper 26.3 build 273.
+- Added Minecraft 26.4 support for Spigot build 4677 and tested Paper build 67 (alpha) and Purpur build 2665 (experimental).
+- Rechecked Folia 26.3 build 30. Folia 26.4 remains untested.
+- Existing configuration and database schemas are unchanged.
 
 ## Submission checklist
 

@@ -4,6 +4,13 @@ Notice follows [Semantic Versioning](https://semver.org/).
 
 Version 3.4.0 is the first public release. Version 3.3.0 is retained as the immediately preceding version, because it is the compatibility baseline 3.4.0 upgrades from.
 
+## [3.5.1] - 2026-12-15
+
+- Verified Minecraft 26.4 support on Spigot build 4677, Paper build 67 (alpha) and Purpur build 2665 (experimental). A local player received immediate and scheduled notices on all three servers with YAML, MariaDB and PostgreSQL tested.
+- Rechecked Folia 26.3 build 30. No Folia 26.4 build was available for testing.
+- Extended the runtime smoke test to check configuration reload, English status output and clean plugin shutdown. Test servers opt out of bStats.
+- Kept the Spigot 1.16.5 API and Java 16 bytecode baseline. No configuration or database migration is required.
+
 ## [3.5.0] - 2026-12-02
 
 - Added the official bStats Bukkit 3.2.1 client for standard server, player and version charts. Reporting uses the registered [playcity-notice project](https://bstats.org/plugin/bukkit/playcity-notice/35852) (ID 35852) and respects the global bStats opt-out.

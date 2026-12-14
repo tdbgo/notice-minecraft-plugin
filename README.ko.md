@@ -2,7 +2,7 @@
 
 **Notice by PLAYCITY BLOCK**
 
-[English documentation](README.md) · [Modrinth에서 Notice 3.5.0 다운로드](https://modrinth.com/plugin/block-notice/version/3.5.0)
+[English documentation](README.md) · [Modrinth에서 Notice 배포 버전 보기](https://modrinth.com/plugin/block-notice/versions)
 
 Notice는 Bukkit 계열 Minecraft 서버에서 공지 목록을 주기적으로 송출하는 플러그인입니다. 한 번 설정한 뒤에는 신경 쓸 일이 없도록, JAR 하나·설정 파일 하나·명령 하나로 구성했습니다.
 
@@ -18,8 +18,8 @@ Notice는 서버 전체에서 bStats가 활성화된 경우 `playcity-notice`(ID
 
 | | |
 |---|---|
-| Paper·Purpur | `1.16.5`~`26.3` |
-| Spigot | `1.16.5`~`26.2` |
+| Paper·Purpur | `1.16.5`~`26.3` 및 아래에서 검증한 `26.4` 사전 빌드 |
+| Spigot | `1.16.5`~`26.4` |
 | Folia | `1.19.4`~`26.3` |
 | Java | 사용하는 서버 릴리스가 요구하는 버전 (플러그인 바이트코드는 Java 16 기준) |
 | 클라이언트 | 불필요. 클라이언트 모드나 리소스팩이 필요 없습니다 |
@@ -27,7 +27,7 @@ Notice는 서버 전체에서 bStats가 활성화된 경우 `playcity-notice`(ID
 
 플러그인은 `api-version: '1.16'`과 `folia-supported: true`를 선언하고, Spigot 1.16.5 API로 컴파일하며, 빌드 단계에서 검증되는 Java 16 바이트코드로 배포됩니다. Folia에는 1.16.5 계열이 없기 때문에 Folia 지원은 1.19.4부터 시작합니다.
 
-Pufferfish와 Leaf는 대표 빌드를 검증했지만 [호환성 문서](docs/compatibility.md)에 적힌 특정 빌드에 한정됩니다. 그 외 빌드는 지원이 아니라 미검증으로 보는 편이 정확합니다. 서버의 사전 릴리스 빌드는 지원하지 않습니다.
+Notice 3.5.1은 Java 25에서 Paper 26.4 빌드 67(알파)과 Purpur 26.4 빌드 2665(실험판)를 검증했습니다. 사전 빌드 지원은 이 두 빌드에 한정됩니다. Pufferfish와 Leaf의 지원 빌드 및 전체 검증 결과는 [호환성 문서](docs/compatibility.md)에서 확인할 수 있습니다.
 
 ## 2. 설치
 
@@ -266,7 +266,7 @@ Bukkit 프로젝트 소유자는 `tdb`입니다. [공식 대시보드](https://b
 
 ## 8. 업그레이드
 
-**3.4.0 → 3.5.0.** 서버를 종료한 상태에서 JAR을 교체하세요. 기존 설정과 DB 스키마를 그대로 사용할 수 있습니다.
+**3.4.0 또는 3.5.0 → 3.5.1.** 서버를 종료한 상태에서 JAR을 교체하세요. 기존 설정과 DB 스키마를 그대로 사용할 수 있습니다.
 
 **3.3.0 → 3.4.0.** 서버를 멈추고 JAR을 교체한 뒤 다시 시작하면 됩니다. 이름이 바뀐 항목은 없습니다. 플러그인 이름, JAR 기본 이름, Java 패키지, `/notice`, `notice.admin`, `plugins/Notice`, 모든 설정 키, MariaDB/MySQL 테이블·컬럼 이름이 그대로이며 기존 YAML과 MariaDB/MySQL 데이터를 그대로 읽습니다. PostgreSQL은 완전한 선택 사항이므로, 사용할 때만 `storage.postgresql.*`을 설정하면 됩니다.
 
